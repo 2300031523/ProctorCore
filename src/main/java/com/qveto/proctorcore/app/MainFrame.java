@@ -15,6 +15,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import com.qveto.proctorcore.ui.auth.LoginPanel;
+import com.qveto.proctorcore.ui.admin.AdminDashboardPanel;
 
 public class MainFrame extends JFrame {
 
@@ -31,6 +32,7 @@ public class MainFrame extends JFrame {
     private final CardLayout cardLayout;
     private final JPanel cardContainer;
     private String currentScreen = SCREEN_LOGIN;
+    private AdminDashboardPanel adminDashboardPanel;
 
     // Session state (will hold Member 1's User object once model/User.java is ready)
     private int currentUserId = -1;
@@ -62,12 +64,12 @@ public class MainFrame extends JFrame {
      * Replace placeholder panels with real panels as Days 2–12 progress.
      */
     private void registerScreens() {
-    	cardContainer.add(new LoginPanel(this), SCREEN_LOGIN);
-    	
-        cardContainer.add(
-            createPlaceholderPanel("Admin Dashboard (Day 3)", SCREEN_LOGIN, SCREEN_STUDENT_DASHBOARD),
-            SCREEN_ADMIN_DASHBOARD
-        );
+        cardContainer.add(new LoginPanel(this), SCREEN_LOGIN);
+
+        adminDashboardPanel = new AdminDashboardPanel(this);
+        cardContainer.add(adminDashboardPanel, SCREEN_ADMIN_DASHBOARD);
+
+        // Remaining Member 3 placeholders...
         cardContainer.add(
             createPlaceholderPanel("Student Dashboard (Member 3)", SCREEN_EXAM_WINDOW, SCREEN_LOGIN),
             SCREEN_STUDENT_DASHBOARD
@@ -104,6 +106,9 @@ public class MainFrame extends JFrame {
         }
 
         this.currentScreen = screenName;
+        if (SCREEN_ADMIN_DASHBOARD.equals(screenName) && adminDashboardPanel != null) {
+            adminDashboardPanel.refreshHeaderUser();
+        }
         cardLayout.show(cardContainer, screenName);
     }
 
