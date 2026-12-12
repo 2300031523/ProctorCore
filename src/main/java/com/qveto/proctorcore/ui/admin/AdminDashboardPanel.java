@@ -170,10 +170,9 @@ public class AdminDashboardPanel extends JPanel {
      * Days 4, 5, and 9 will replace these placeholders with real JPanels.
      */
     private void registerAdminViews() {
-        contentContainer.add(
-            createSubPlaceholder("Question Bank Manager (Day 4)", "Add, edit, and delete MCQs here."),
-            TAB_QUESTIONS
-        );
+        // Real Day 4 QuestionBankPanel
+        contentContainer.add(new QuestionBankPanel(), TAB_QUESTIONS);
+
         contentContainer.add(
             createSubPlaceholder("Exam Builder (Day 5)", "Configure exam duration, total marks, and attach questions."),
             TAB_EXAMS
