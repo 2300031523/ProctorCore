@@ -23,6 +23,8 @@ import javax.swing.border.EmptyBorder;
 
 public class AdminDashboardPanel extends JPanel {
 
+	private QuestionBankPanel questionBankPanel;
+	private ExamFormPanel examFormPanel;
     private static final long serialVersionUID = 1L;
 
     // Sub-screen route constants inside the Admin workspace
@@ -165,33 +167,29 @@ public class AdminDashboardPanel extends JPanel {
         return btn;
     }
 
-    /**
-     * Registers the 3 Admin sub-panels.
-     * Days 4, 5, and 9 will replace these placeholders with real JPanels.
-     */
     private void registerAdminViews() {
-        // Real Day 4 QuestionBankPanel
-        contentContainer.add(new QuestionBankPanel(), TAB_QUESTIONS);
+        questionBankPanel = new QuestionBankPanel();
+        examFormPanel = new ExamFormPanel(questionBankPanel);
+
+        contentContainer.add(questionBankPanel, TAB_QUESTIONS);
+        contentContainer.add(examFormPanel, TAB_EXAMS);
 
         contentContainer.add(
-            createSubPlaceholder("Exam Builder (Day 5)", "Configure exam duration, total marks, and attach questions."),
-            TAB_EXAMS
-        );
-        contentContainer.add(
-            createSubPlaceholder("Student Results & Analytics (Day 9)", "Inspect student scores, status, and filter attempts."),
+            createSubPlaceholder("Student Results & Analytics", "Inspect student scores, status, and filter attempts."),
             TAB_RESULTS
         );
     }
 
-    /**
-     * Allows Days 4, 5, and 9 panels to swap themselves into this dashboard.
-     */
+    
     public void registerSubPanel(String tabKey, JPanel panel) {
         contentContainer.add(panel, tabKey);
     }
 
     public void switchAdminTab(String tabKey) {
         contentCardLayout.show(contentContainer, tabKey);
+        if (TAB_EXAMS.equals(tabKey) && examFormPanel != null) {
+            examFormPanel.reloadAvailableQuestions();
+        }
 
         // Highlight active sidebar button
         for (Map.Entry<String, JButton> entry : navButtons.entrySet()) {
@@ -203,9 +201,7 @@ public class AdminDashboardPanel extends JPanel {
         }
     }
 
-    /**
-     * Refreshes the top-right admin name label whenever an admin logs in.
-     */
+    
     public void refreshHeaderUser() {
         String name = mainFrame.getCurrentUserName();
         welcomeLabel.setText("Logged in as: " + (name == null || name.isEmpty() ? "Admin" : name));
