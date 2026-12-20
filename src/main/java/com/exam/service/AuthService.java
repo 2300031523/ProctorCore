@@ -45,4 +45,33 @@ public class AuthService {
 
         return user;
     }
+
+    // Update student profile
+    public boolean updateProfile(User user, String fullName,
+                                 String displayName) throws SQLException {
+
+        if (user == null || !"STUDENT".equals(user.getRole())) {
+            throw new IllegalArgumentException(
+                    "Only students can update their profile."
+            );
+        }
+
+        if (fullName == null || fullName.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Full name cannot be empty."
+            );
+        }
+
+        if (displayName == null || displayName.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Display name cannot be empty."
+            );
+        }
+
+        user.setFullName(fullName.trim());
+        user.setDisplayName(displayName.trim());
+
+        return userDAO.updateProfile(user);
+    }
+
 }

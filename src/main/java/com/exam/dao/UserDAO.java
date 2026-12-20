@@ -86,4 +86,25 @@ public class UserDAO {
             return statement.executeUpdate() == 1;
         }
     }
+
+    // Update a user's profile information
+    public boolean updateProfile(User user) throws SQLException {
+
+        String sql = """
+                UPDATE users
+                SET full_name = ?, display_name = ?
+                WHERE user_id = ?
+                """;
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, user.getFullName());
+            statement.setString(2, user.getDisplayName());
+            statement.setLong(3, user.getUserId());
+
+            return statement.executeUpdate() == 1;
+        }
+    }
+
 }
