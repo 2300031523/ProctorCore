@@ -37,7 +37,9 @@ public class DBConnection {
         String username = properties.getProperty("db.username");
         String password = properties.getProperty("db.password");
 
-        if (url == null || username == null || password == null) {
+        if (url == null || url.isBlank()
+                || username == null || username.isBlank()
+                || password == null || password.isBlank()) {
             throw new SQLException(
                 "Database configuration is incomplete"
             );
